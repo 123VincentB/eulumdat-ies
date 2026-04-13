@@ -1,0 +1,87 @@
+# eulumdat-ies
+
+[![PyPI version](https://img.shields.io/pypi/v/eulumdat-ies.svg)](https://pypi.org/project/eulumdat-ies/)
+[![Python](https://img.shields.io/pypi/pyversions/eulumdat-ies.svg)](https://pypi.org/project/eulumdat-ies/)
+[![License: MIT](https://img.shields.io/github/license/123VincentB/eulumdat-ies)](https://github.com/123VincentB/eulumdat-ies/blob/main/LICENSE)
+
+Bidirectional converter between EULUMDAT (`.ldt`) and IES LM-63-2002 (`.ies`) photometric file formats — part of the [eulumdat-*](https://pypi.org/project/eulumdat-py/) ecosystem.
+
+**IES Type C only.** Type A and Type B photometry are out of scope.
+
+## Installation
+
+```bash
+pip install eulumdat-ies
+```
+
+## Quick start
+
+```python
+from pyldt import LdtReader
+from eulumdat_ies import ldt_to_ies, ies_to_ldt
+
+# LDT → IES
+ldt = LdtReader.read("luminaire.ldt")
+ldt_to_ies(ldt, "luminaire.ies")        # write to file
+ies_str = ldt_to_ies(ldt)               # or return as string
+
+# IES → LDT
+ldt = ies_to_ldt("luminaire.ies")       # from file path
+ldt = ies_to_ldt(ies_string)            # or from string content
+```
+
+The `Ldt` object returned by `ies_to_ldt` is fully compatible with the entire
+`eulumdat-*` ecosystem (`eulumdat-plot`, `eulumdat-luminance`, `eulumdat-ugr`, etc.).
+
+## Format notes
+
+### LDT → IES
+
+- Intensities converted from cd/klm to absolute candelas using `lamp_flux × num_lamps / 1000`
+- If lamp flux is unavailable, `lamp_lumens = -1` is written (IES convention for measured flux)
+- All C-planes from the expanded LDT matrix are written (ISYM is transparent to the caller)
+- C=360° is omitted if C=0° is also present (no duplicate)
+- Dimensions converted from mm to metres
+
+### IES → LDT
+
+- Intensities converted from absolute candelas to cd/klm
+- If `lamp_lumens = -1`: values stored as-is, `lamp_flux` set to 1000 lm, warning emitted
+- Matrix is always `ISYM=0` — use `eulumdat-symmetry` to re-detect symmetry if needed
+- C=360° duplicate stripped if present
+- Negative IES dimensions (circular source) → positive millimetre values
+
+## Error handling
+
+```python
+from eulumdat_ies import IESTypeError, IESParseError
+
+try:
+    ldt = ies_to_ldt("luminaire.ies")
+except IESTypeError:
+    print("Not a Type C file")
+except IESParseError:
+    print("Malformed IES file")
+```
+
+## Ecosystem
+
+```
+eulumdat-py  (pyldt)
+    └── eulumdat-ies  (eulumdat_ies)   ← this package
+```
+
+`eulumdat-ies` depends only on `eulumdat-py`. No NumPy, no external dependencies.
+
+| Package | Role |
+|---|---|
+| [eulumdat-py](https://pypi.org/project/eulumdat-py/) | LDT parser — base of the ecosystem |
+| [eulumdat-symmetry](https://pypi.org/project/eulumdat-symmetry/) | ISYM detection and symmetrisation |
+| [eulumdat-plot](https://pypi.org/project/eulumdat-plot/) | Polar intensity diagram (SVG/PNG) |
+| [eulumdat-luminance](https://pypi.org/project/eulumdat-luminance/) | Luminance table and polar diagram |
+| [eulumdat-ugr](https://pypi.org/project/eulumdat-ugr/) | UGR catalogue table (CIE 117/190) |
+| [eulumdat-report](https://pypi.org/project/eulumdat-report/) | Full photometric datasheet (HTML/PDF) |
+
+## License
+
+MIT

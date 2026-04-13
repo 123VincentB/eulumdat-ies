@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eulumdat-ies"
+version = "1.0.0"
+description = "Bidirectional LDT ↔ IES LM-63-2002 converter for the eulumdat-* ecosystem"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "123VincentB" }
+]
+keywords = ["photometry", "eulumdat", "ldt", "ies", "lm-63", "lighting", "luminaire"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "eulumdat-py>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/123VincentB/eulumdat-ies"
+Repository = "https://github.com/123VincentB/eulumdat-ies"
+"Bug Tracker" = "https://github.com/123VincentB/eulumdat-ies/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
