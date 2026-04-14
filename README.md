@@ -79,23 +79,22 @@ except IESParseError:
     print("Malformed IES file")
 ```
 
-## Ecosystem
+## eulumdat-* ecosystem
 
-```
-eulumdat-py  (pyldt)
-    └── eulumdat-ies  (eulumdat_ies)   ← this package
-```
+> **New to the ecosystem?** [eulumdat-quickstart](https://github.com/123VincentB/eulumdat-quickstart) — a step-by-step guide covering all 8 packages with working examples.
 
 `eulumdat-ies` depends only on `eulumdat-py`. No NumPy, no external dependencies.
 
-| Package | Role |
+| Package | Description |
 |---|---|
-| [eulumdat-py](https://pypi.org/project/eulumdat-py/) | LDT parser — base of the ecosystem |
-| [eulumdat-symmetry](https://pypi.org/project/eulumdat-symmetry/) | ISYM detection and symmetrisation |
+| [eulumdat-py](https://pypi.org/project/eulumdat-py/) | Read / write EULUMDAT files |
+| [eulumdat-symmetry](https://pypi.org/project/eulumdat-symmetry/) | Symmetrise and detect ISYM |
 | [eulumdat-plot](https://pypi.org/project/eulumdat-plot/) | Polar intensity diagram (SVG/PNG) |
 | [eulumdat-luminance](https://pypi.org/project/eulumdat-luminance/) | Luminance table and polar diagram |
-| [eulumdat-ugr](https://pypi.org/project/eulumdat-ugr/) | UGR catalogue table (CIE 117/190) |
+| [eulumdat-ugr](https://pypi.org/project/eulumdat-ugr/) | UGR catalogue (CIE 117/190) |
+| [eulumdat-analysis](https://pypi.org/project/eulumdat-analysis/) | Beam half-angle, FWHM |
 | [eulumdat-report](https://pypi.org/project/eulumdat-report/) | Full photometric datasheet (HTML/PDF) |
+| **`eulumdat-ies`** | **LDT ↔ IES LM-63-2002 conversion — this package** |
 
 ## License
 
