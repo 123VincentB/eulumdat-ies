@@ -14,7 +14,22 @@ Bidirectional converter between EULUMDAT (`.ldt`) and IES LM-63-2002 (`.ies`) ph
 pip install eulumdat-ies
 ```
 
-## Quick start
+## Command-line interface
+
+```bash
+# IES → LDT
+ies-to-ldt luminaire.ies
+ies-to-ldt luminaire.ies -o output/
+
+# LDT → IES
+ldt-to-ies luminaire.ldt
+ldt-to-ies luminaire.ldt -o output/
+```
+
+Output files are written in the same directory as the source file by default,
+using the same stem: `luminaire.ies` → `luminaire.ldt`, `luminaire.ldt` → `luminaire.ies`.
+
+## Python API
 
 ```python
 from pyldt import LdtReader
